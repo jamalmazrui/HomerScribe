@@ -5,7 +5,7 @@
     <link>Tutorials.htm</link>
     <description>Short simulated walks through HomerScribe. Each one is a real job done from start to finish, about three minutes, with something to try at the end.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 23 Nov 2026 03:16:47 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 22:07:48 +0000</lastBuildDate>
     <itunes:author>Jamal Mazrui</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology"/>
@@ -15,7 +15,7 @@
       <description>Nothing yet. This one is two minutes of what to expect. Full transcript: Tutorials.htm#0-0-overview</description>
       <link>Tutorials.htm#0-0-overview</link>
       <guid isPermaLink="false">homer-tutorial_0_overview</guid>
-      <enclosure url="tutorials/0_Overview.mp3" length="1409308" type="audio/mpeg"/>
+      <enclosure url="tutorials/0_Overview.mp3" length="1407383" type="audio/mpeg"/>
       <itunes:duration>00:03:21</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
