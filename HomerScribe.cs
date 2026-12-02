@@ -170,7 +170,12 @@ namespace Homer
         const int iDefaultRememberEvery = 25;
         const int iDefaultSampleRate = 48000;
         const int iDefaultScanReport = 10;
-        const int iDefaultSpokenReport = 20;
+        // SPOKEN REPORTS AT THE KIT'S PACE (kit 1.362.0, 2 December 2026): a report was spoken every 20 seconds; it now
+        // follows Homer.Timing.progressGapSeconds like every Homer app -- every 5 seconds for the first half minute, when
+        // a listener wonders whether the job has started, then 10, then 30 past two minutes, since a film can take an
+        // hour and a steady voice becomes noise. The heartbeat in the log (iDefaultHeartbeat) is unchanged.
+        static readonly System.Diagnostics.Stopwatch swSpoken = System.Diagnostics.Stopwatch.StartNew();
+        static int spokenReportGap() { return Timing.progressGapSeconds(swSpoken.Elapsed.TotalSeconds); }
         const int iDefaultGroupLength = 700;
         const int iDefaultEarlyMessages = 8;
         const int iDefaultGiveUpAfter = 12;
@@ -1563,7 +1568,7 @@ namespace Homer
             // Spoken at once when nothing has been said for a while, so a quiet
             // stretch never leaves the listener wondering; collected into a
             // group when messages are arriving faster than they can be heard.
-            if (DateTime.Now.Subtract(dtLastSpoken).TotalSeconds >= iDefaultSpokenReport) flushAnnouncements();
+            if (DateTime.Now.Subtract(dtLastSpoken).TotalSeconds >= spokenReportGap()) flushAnnouncements();
             else if (pendingLength() >= iDefaultGroupLength) flushAnnouncements();
         }
 
@@ -2001,7 +2006,7 @@ namespace Homer
                         pumpDialog();
                         // The same shape as everything else that is spoken: the
                         // kind once, then just how far in it has reached.
-                        if (sLabel != "" && DateTime.Now.Subtract(dtSaidScan).TotalSeconds >= iDefaultSpokenReport)
+                        if (sLabel != "" && DateTime.Now.Subtract(dtSaidScan).TotalSeconds >= spokenReportGap())
                         {
                             dtSaidScan = DateTime.Now;
                             announce(announceKindFor(sLabel), nAt, nDuration, "");
@@ -5973,7 +5978,7 @@ namespace Homer
                         // Said aloud less often than it is written, because each
                         // announcement holds the screen for a couple of seconds
                         // and this pass can run for a quarter of an hour.
-                        if (DateTime.Now.Subtract(dtSaid).TotalSeconds >= iDefaultSpokenReport)
+                        if (DateTime.Now.Subtract(dtSaid).TotalSeconds >= spokenReportGap())
                         {
                             dtSaid = DateTime.Now;
                             announce(announceKindFor(sLabel), nHeardTo, nWholeLength, "");

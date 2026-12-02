@@ -2,6 +2,11 @@
 
 
 
+## 2 December 2026 -- Reports spoken at the Homer pace
+
+- **HomerScribe speaks how far a job has got at the same pace as every Homer app:** every 5 seconds for the first half minute, then every 10 seconds, then every 30 seconds after two minutes. It was every 20 seconds all through, which was slow at the start, when you want to know the job began, and busy during an hour-long film.
+- **This needs HomerDev 1.362.0.**
+
 ## 22 November 2026 -- Every box decided before the last page
 
 - **The installer checks what is installed before its last page,** in alphabetical order, while the progress bar still shows, so each box already says Install, Update or Reinstall when the page appears.

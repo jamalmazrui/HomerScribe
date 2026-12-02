@@ -318,7 +318,7 @@ def finishPage(sHtml, setLocal=None, dFixes=None):
     for sId in setIds: dByKey.setdefault(idKey(sId), []).append(sId)
     def fnAnchor(oMatch):
         sAttrs, sInner = oMatch.group(1), oMatch.group(2)
-        oHref = re.search(r'\bhref="([^"]*)"', sAttrs)
+        oHref = re.search(r'(?<![\w-])href="([^"]*)"', sAttrs)   # not data-cke-saved-href (1 December 2026)
         if not oHref: return oMatch.group(0)
         sHref = oHref.group(1)
         bNamed = re.search(r'aria-label="[^"]+"|title="[^"]+"', sAttrs) or re.search(r"<img\b[^>]*\balt=\"[^\"]+\"", sInner)
@@ -411,6 +411,10 @@ def wantedBytes(sPath, binData):
     sText = decodeText(binData)
     if sText is None: return None
     sText = sText.replace("\r\n", "\n").replace("\r", "\n")
+    # ONE BYTE ORDER MARK, NOT TWO (kit 1.324.0, 29 November 2026). DbDo's Announce.md began with two, so checkDocs read
+    # its first line as something other than a heading and reported "no H1 heading". Decoding removed one and the write
+    # added one back, so the second stayed for good. Every mark at the start is now removed before the one is written.
+    sText = sText.lstrip("\ufeff")
     if sPath.lower().endswith(".htm") and os.path.isfile(sPath[:-4] + ".md"):
         sText = oneTitleHeading(sText)
         sText = finishPage(sText, set(os.listdir(os.path.dirname(os.path.abspath(sPath)))))[0]
